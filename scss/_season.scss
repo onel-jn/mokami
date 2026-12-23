@@ -1,0 +1,30 @@
+@use 'tokens' as *;
+
+[data-only] { display: none; }
+[data-theme='halloween'] [data-only='halloween'], [data-theme='christmas'] [data-only='christmas'] { display: block; }
+.switch { display: flex; justify-content: flex-end; gap: 22px;
+  button { line-height: 44px; border-bottom: 1px solid transparent; color: var(--gray); &[aria-pressed='true'] { color: var(--ink); font-weight: 700; border-color: var(--point); } } }
+
+.fest { position: relative; height: calc(100svh - 84px); min-height: 580px; max-height: 980px; margin: 0 var(--edge); border-radius: 36px; overflow: hidden; @include mist;
+  .word { font-size: min(var(--fs, 20vw), 280px, 42svh); top: 32%; color: #fff; opacity: .9; }
+  > .orbit { inset: 9% 13%; width: 74%; height: 74%; }
+  .pitch { left: clamp(22px, 3vw, 44px); bottom: clamp(26px, 3vw, 44px); z-index: 4; p { margin-bottom: 0; } }
+  canvas { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; } }
+.pal { position: absolute; bottom: var(--b); left: var(--l); width: var(--w); z-index: 2; translate: calc(var(--mx, 0) * var(--k) * 1px) calc(var(--my, 0) * var(--k) * .5px); transition: translate .5s var(--ease), rotate .6s var(--ease); transform-origin: 50% 100%;
+  img { width: 100%; filter: drop-shadow(0 24px 20px rgba(120, 50, 10, .28)); }
+  &:hover { rotate: -4deg; } &.hop { animation: hop .9s var(--ease); } }
+@keyframes hop { 35% { transform: translateY(-16%) rotate(5deg); } 70% { transform: translateY(0) scale(1.07, .92); } }
+.hang { position: absolute; top: 0; left: var(--l); width: var(--w); z-index: 2; transform-origin: 50% 0; rotate: calc(var(--mx, 0) * var(--k) * 1deg); transition: rotate 1.2s var(--ease);
+  &::before { content: ''; display: block; width: 1px; height: var(--h); margin: 0 auto; background: #fff; }
+  i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--c); } img { width: 100%; filter: drop-shadow(0 24px 20px rgba(120, 10, 30, .28)); } &:hover { rotate: 10deg; } }
+
+.fest-list { padding: var(--gap) var(--edge); h2 { text-align: center; margin-bottom: clamp(26px, 3vw, 44px); } }
+.fest-ask { display: grid; justify-items: center; gap: 26px; text-align: center; padding: 0 var(--edge) var(--gap); }
+
+@media (max-width: 860px) {
+  .fest .pitch { position: absolute; left: 0; right: 0; bottom: 30px; padding: 0 16px; text-align: center; p { margin: 6px 0 0; } }
+  .header.has-switch { grid-template-columns: auto 1fr; height: auto; padding-top: 11px; .switch { grid-column: 1 / -1; display: flex; justify-content: center; } }
+  .fest { height: 142vw; min-height: 520px; max-height: 860px; .word { font-size: calc(var(--fs, 20vw) * 1.12); top: 19%; } > .orbit { inset: 6% 4%; width: 92%; height: 66%; } }
+  .pal { left: var(--ml); width: var(--mw); bottom: calc(var(--b) + 24%); }
+  .hang { left: var(--ml, var(--l)); width: calc(var(--w) * 1.9); &.pc { display: none; } }
+}
