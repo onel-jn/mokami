@@ -1,9 +1,0 @@
-{
-  "name": "mokami",
-  "private": true,
-  "scripts": {
-    "css": "sass scss:css --style=compressed --no-source-map",
-    "watch": "sass scss:css --watch --no-source-map"
-  },
-  "devDependencies": { "sass": "^1.80.0" }
-}
